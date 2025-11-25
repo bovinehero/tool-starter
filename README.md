@@ -30,6 +30,7 @@ On the host machine, you should have:
 ```text
 .
 ├── README.md
+├── metadata.yml
 ├── docker-compose.yml
 ├── docker/
 │   └── kali-nmap/
@@ -45,6 +46,7 @@ On the host machine, you should have:
 ```
 
 - `docker/kali-nmap/` – Dockerfile and entrypoint for the Kali container.
+- `metadata.yaml` – high-level tool metadata
 - `docker-compose.yml` – brings up the Kali container with SSH exposed.
 - `ansible/` – example inventory and playbooks for managing the container.
 - `python/` – simple example of running a command in the container over SSH.
