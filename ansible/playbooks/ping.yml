@@ -1,0 +1,7 @@
+- name: Test SSH connectivity to Kali container
+  hosts: kali
+  gather_facts: false
+
+  tasks:
+    - name: Ping the host
+      ansible.builtin.ping:

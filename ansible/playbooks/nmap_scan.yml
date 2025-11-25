@@ -1,0 +1,12 @@
+- name: Run an nmap scan inside the Kali container
+  hosts: kali
+  gather_facts: false
+
+  tasks:
+    - name: Run nmap against localhost
+      ansible.builtin.command: nmap -sV localhost
+      register: scan_result
+
+    - name: Show nmap output
+      ansible.builtin.debug:
+        var: scan_result.stdout

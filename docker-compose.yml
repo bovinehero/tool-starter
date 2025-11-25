@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  kali-nmap:
+    build:
+      context: ./docker/kali-nmap
+    container_name: kali-nmap
+    ports:
+      - "2222:22"
+    environment:
+      - KALI_PASSWORD=kali
+    tty: true
