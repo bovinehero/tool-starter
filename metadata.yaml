@@ -1,0 +1,35 @@
+id: "tool-nmap"
+name: "nmap"
+category: "recon"
+status: "stable"          # stable | experimental | deprecated
+version: "7.94"
+installed_in_image: true  # true = the Docker image includes it
+maintainer: "BHero"
+source:
+  homepage: "https://nmap.org"
+  repository: "https://github.com/nmap/nmap"
+  docs: "https://nmap.org/book/man.html"
+
+dependencies:
+  - "openssh-server"
+
+usage:
+  cli_example: "nmap -sV localhost"
+  description: >
+    Network exploration tool and security scanner. 
+    Used for port scanning, service enumeration, and host discovery.
+
+ansible_support:
+  playbooks:
+    - "../ansible/playbooks/nmap_scan.yml"
+
+python_support:
+  modules:
+    - "ssh_example.py"
+
+tests:
+  healthcheck: "nmap --version"
+  expected_output_contains: ["Nmap version"]
+
+notes: >
+  Installed by default. Useful as a template for adding future tools.
